@@ -252,7 +252,7 @@ section.exp-open .exp{display:block}
 </div>
 </div>
 </div>
-<button id="btStartBtn" class="primary" style="width:100%;padding:12px;font-size:16px">▶ 計画フェイズ開始</button>
+<button id="btStartBtn" class="primary" style="width:100%;padding:12px;font-size:16px">計画フェイズ開始</button>
 <div class="row" id="btCfgRow" style="margin:6px 0 8px"><span id="btCfgText" style="font-size:14px"></span><button id="btCfgBtn" class="small">⚙ 設定</button></div>
 <button id="planBtn" class="primary" style="width:100%;padding:14px;font-size:16px">アクションカード配置完了</button>
 <div id="handInfo" class="hint" style="margin-top:8px"></div>
@@ -267,26 +267,26 @@ section.exp-open .exp{display:block}
 
 <section><h2>溶岩フェイズ</h2>
 <p class="hint exp">実行フェイズのあとに押してください。各街で溶岩1つにつき市民1人が死亡して被害トラックへ。溶岩3つ以上の街は炎上地域で、炎上地域1か所につき被害トラック+1します。炎上地域で被害トラックに置く溶岩も溶岩プールから取るため、その分だけ進化も進みます。</p>
-<button id="lavaBtn" class="primary" style="width:100%;padding:12px;font-size:15px">🌋 溶岩フェイズを処理する</button>
+<button id="lavaBtn" class="primary" style="width:100%;padding:12px;font-size:15px">溶岩フェイズを処理する</button>
 <div id="lavaOut" class="hint" style="margin-top:8px"></div>
 </section>
 
 <section><h2>拠点フェイズ</h2>
 <p class="hint exp">溶岩フェイズのあとに行います。拠点1つにつき、同じ街の市民を1人避難させて防衛トラック+1。さらに拠点がある街と、その隣接する街にある調査タイルを1つ獲得し、タイルの数字の分だけ調査トラックを進めます。要人を避難させた場合は、そのつど資金ストックから資金プールへ1つ入ります。防衛・被害どちらかのトラックが埋まったらその場でゲーム終了、6ラウンド終了時は空きマスが少ない方が勝利です（防衛30マス・被害40マス。2026-11-24に実物ボードの写真で確認）。</p>
 <div id="baseList"></div>
-<button id="baseBtn" class="primary" style="width:100%;padding:12px;font-size:15px;margin-top:10px">🏠 拠点フェイズを処理する</button>
+<button id="baseBtn" class="primary" style="width:100%;padding:12px;font-size:15px;margin-top:10px">拠点フェイズを処理する</button>
 <div id="baseOut" class="hint" style="margin-top:8px"></div>
 </section>
 
 <section><h2>ラウンドの終了</h2>
-<div class="row"><button id="roundNext" class="primary" style="padding:12px 22px;font-size:15px">⏭ 次のラウンドへ</button><span class="hint">拠点フェイズが終わったら押してください。予兆マスはそのラウンドのトークンの地区に合い、究極進化は解除され、手札入力と計画はリセットされます。</span></div>
+<div class="row"><button id="roundNext" class="primary" style="padding:12px 22px;font-size:15px">次のラウンドへ</button><span class="hint">拠点フェイズが終わったら押してください。予兆マスはそのラウンドのトークンの地区に合い、究極進化は解除され、手札入力と計画はリセットされます。</span></div>
 </section>
 
 <section><h2>テストプレイのメモ</h2>
 <p class="hint exp">プレイ中に気づいたことを、その場で残しておく欄です。「メモを保存」を押すと下の「記録」にラウンド付きで残ります。拠点フェイズは公開ルール解説をもとに実装しました。トラック（防衛30・被害40）、破壊ボーナス（タイル方式）、進化（溶岩6個ごと）、要人救出（資金+1）は2026-11-24に実物で確認しました。</p>
 <div class="tgl" id="memoTags"></div>
 <div style="margin-top:10px"><textarea id="memoText" rows="3" style="width:100%;box-sizing:border-box;padding:9px;border-radius:9px;border:1px solid #55452f;background:#171310;color:#f0e9e0;font-size:15px" placeholder="例：R2 溶岩フェイズ、炎上地域の被害がルールと違う気がする"></textarea></div>
-<div class="row" style="margin-top:10px"><button id="memoBtn" class="green">📝 メモを保存</button><span class="hint" id="memoOut"></span></div>
+<div class="row" style="margin-top:10px"><button id="memoBtn" class="green">メモを保存</button><span class="hint" id="memoOut"></span></div>
 </section>
 
 <section><h2>記録</h2><div id="log">まだ記録がありません。</div>
@@ -436,7 +436,7 @@ function renderEvoChoice(){
  body.innerHTML="";
  const h=document.createElement("div"); h.className="inst"; h.style.cssText="font-size:16px;margin-bottom:8px";
  if(ns==="完全体"){
-  h.textContent="🧬 進化しました！ 完全体に到達します。"; body.appendChild(h);
+  h.textContent="進化しました！ 完全体に到達します。"; body.appendChild(h);
   const p=document.createElement("p"); p.className="hint"; p.textContent="今後、アクションの実行後に怪獣がいるマスに溶岩を1つ置きます。実物ボードでも進化タイルを解放してください。（怪獣が置いた溶岩の累計 "+(S.lavaPlaced||0)+" 個）"; body.appendChild(p);
   const b=document.createElement("button"); b.className="primary"; b.style.cssText="width:100%;padding:12px;margin-top:8px"; b.textContent="確認";
   b.onclick=()=>{ S.evoCount=(S.evoCount||0)+1; advanceStage(); S.pendingEvo=Math.max(0,(S.pendingEvo||0)-1); log("進化: 完全体に到達（怪獣が置いた溶岩の累計 "+(S.lavaPlaced||0)+" 個）"); save(); renderAll(); };
@@ -444,7 +444,7 @@ function renderEvoChoice(){
  } else {
   const cands=evoCandidates();
   if(!cands.length){ S.pendingEvo=0; w.style.display="none"; save(); return; }
-  h.textContent="🧬 進化しました！ 解放する能力を怪獣プレイヤーが選んでください（段階は"+ns+"へ／怪獣が置いた溶岩の累計 "+(S.lavaPlaced||0)+" 個）"; body.appendChild(h);
+  h.textContent="進化しました！ 解放する能力を怪獣プレイヤーが選んでください（段階は"+ns+"へ／怪獣が置いた溶岩の累計 "+(S.lavaPlaced||0)+" 個）"; body.appendChild(h);
   cands.forEach(k=>{ const b=document.createElement("button"); b.className="primary small"; b.style.cssText="width:100%;padding:11px;margin-top:8px;text-align:left"; b.textContent="『"+CARDS[k].name+"』 "+EVO_INFO[k];
    b.onclick=()=>{ S.evolved[k]=true; S.evoCount=(S.evoCount||0)+1; advanceStage(); S.pendingEvo=Math.max(0,(S.pendingEvo||0)-1); log("進化: 『"+CARDS[k].name+"』"+CARDS[k].evo+" を獲得（段階は"+ns+"へ）"); save(); renderAll(); };
    body.appendChild(b); });
@@ -669,20 +669,42 @@ function desiredTrack(){
  return "other";
 }
 function musicPlaySafe(el){ try{ const pr=el.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} }
+let musicCtx=null;
+function musicGainNode(el){
+ if(el._gain) return el._gain;
+ try{
+  if(!musicCtx) musicCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=musicCtx.createMediaElementSource(el);
+  const g=musicCtx.createGain(); g.gain.value=0;
+  src.connect(g); g.connect(musicCtx.destination);
+  el._gain=g; return g;
+ }catch(e){ return null; }
+}
 function musicFade(el,to,ms,done){
- if(el._fadeIv) clearInterval(el._fadeIv);
- const from=el.volume, t0=Date.now();
- el._fadeIv=setInterval(()=>{ const p=Math.min(1,(Date.now()-t0)/ms); const e=p*p*(3-2*p); el.volume=Math.max(0,Math.min(1,from+(to-from)*e)); if(p>=1){ clearInterval(el._fadeIv); el._fadeIv=null; if(done) done(); } },40);
+ const g=musicGainNode(el);
+ if(g && musicCtx){
+  if(musicCtx.state==="suspended") musicCtx.resume();
+  const t=musicCtx.currentTime;
+  g.gain.cancelScheduledValues(t);
+  g.gain.setValueAtTime(g.gain.value,t);
+  g.gain.linearRampToValueAtTime(to,t+ms/1000);
+  if(el._fadeIv) clearTimeout(el._fadeIv);
+  if(done) el._fadeIv=setTimeout(done,ms+60);
+ } else {
+  if(el._fadeIv) clearInterval(el._fadeIv);
+  const from=el.volume, t0=Date.now();
+  el._fadeIv=setInterval(()=>{ const p=Math.min(1,(Date.now()-t0)/ms); el.volume=Math.max(0,Math.min(1,from+(to-from)*p)); if(p>=1){ clearInterval(el._fadeIv); el._fadeIv=null; if(done) done(); } },40);
+ }
 }
 function musicUpdate(){
  const want=desiredTrack();
- if(want===musicCur){ if(musicEl && want && musicEl.paused) musicPlaySafe(musicEl); return; }
+ if(want===musicCur){ if(musicCtx && musicCtx.state==="suspended") musicCtx.resume(); if(musicEl && want && musicEl.paused) musicPlaySafe(musicEl); return; }
  musicCur=want;
- if(!musicEl){ musicEl=new Audio(); musicEl.loop=true; musicEl.volume=0; }
- if(!musicEl2){ musicEl2=new Audio(); musicEl2.loop=true; musicEl2.volume=0; }
+ if(!musicEl){ musicEl=new Audio(); musicEl.loop=true; }
+ if(!musicEl2){ musicEl2=new Audio(); musicEl2.loop=true; }
  const old=musicEl, nxt=musicEl2; musicEl=nxt; musicEl2=old;
- if(!old.paused && old.src) musicFade(old,0,1400,()=>{ old.pause(); });
- if(want){ nxt.src=MUSIC_SRC[want]; nxt.volume=0; musicPlaySafe(nxt); musicFade(nxt,0.9,1400); }
+ if(!old.paused && old.src) musicFade(old,0,1000,()=>{ old.pause(); });
+ if(want){ const g=musicGainNode(nxt); if(!g) nxt.volume=0; nxt.src=MUSIC_SRC[want]; musicPlaySafe(nxt); musicFade(nxt,0.9,1000); }
 }
 function kaijuDisplayLoc(){ if(S.phase==="levelSetup") return null; if(S.mode==="assist" && S.phase==="kaijuSetup" && !(kaijuSetupOpen && kaijuSetupSel && kaijuSetupSel.loc)) return null; return S.kaijuLoc; }
 let proceedSetup=false;
@@ -789,11 +811,11 @@ async function setupGame(){
  if(kBest) S.kaijuLoc=kBest; S.kaijuTrail=[S.kaijuLoc];
  lines.push("🦖 怪獣は「"+S.kaijuLoc+"」に置く（原宿・渋谷・恵比寿の中からアプリが選択）");
  }
- lines.push("🏠 人間側の初期配置は、このあと下の「人間側の初期配置」欄でプレイヤーが決めてください（消防隊+拠点／自衛隊+拠点を別々のマスに1つずつ）");
+ lines.push("人間側の初期配置は、このあと下の「人間側の初期配置」欄でプレイヤーが決めてください（消防隊+拠点／自衛隊+拠点を別々のマスに1つずつ）");
  S.winAnnounced=false; S.gameEnded=false;
  S.phase= proceedSetup? ((S.mode==="assist")? "kaijuSetup" : "humanSetup") : "levelSetup"; S.humanPlaced=false; S.humanFire="霞ヶ関"; S.humanJsdf="早稲田";
  if(S.omens[1]) S.omen=S.omens[1];
- if(lavaSkipped.length) lines.push("🌋 災害レベル−"+S.lavaMinus+"のため、"+lavaSkipped.join("・")+"のタイルの溶岩は置きません（市民は通常どおり置きます）");
+ if(lavaSkipped.length) lines.push("災害レベル−"+S.lavaMinus+"のため、"+lavaSkipped.join("・")+"のタイルの溶岩は置きません（市民は通常どおり置きます）");
  const tc=S.districts.reduce((a,d)=>a+d.cit,0), tv=S.districts.reduce((a,d)=>a+(d.vip||0),0), tl=S.districts.reduce((a,d)=>a+d.lava,0);
  const out=document.getElementById("setupOut");
  if(out) out.innerHTML="";
@@ -856,7 +878,7 @@ function resolveEvent(){
  S.lavaPlaced=(S.lavaPlaced||0)+Math.max(0, totalLava()-lavaBefore);
  const eg=gainEvolutions();
  let evoText="";
- if(eg.length){ log("自動進化: "+eg.join("、")); evoText="🧬 進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください"; }
+ if(eg.length){ log("自動進化: "+eg.join("、")); evoText="進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください"; }
  S.mapHi={districts:Array.from(hiD).filter(n=>n!==S.omen), arrows:hiA};
  S.eventDoneRound=S.round; S.phase="plan"; if(S.mode==="assist") S.planSide="human";
  out.textContent="イベント「"+ev.name+"」（"+ev.tier+"）: "+msgs.join("。")+"。"+(evoText? "\n"+evoText : "");
@@ -871,7 +893,7 @@ function finalizeEventChoice(){
  S.lavaPlaced=(S.lavaPlaced||0)+Math.max(0, totalLava()-ec.lavaBefore);
  const eg=gainEvolutions();
  let evoText="";
- if(eg.length){ log("自動進化: "+eg.join("、")); evoText="🧬 進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"; }
+ if(eg.length){ log("自動進化: "+eg.join("、")); evoText="進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"; }
  S.mapHi={districts:(ec.hiD||[]).filter(n=>n!==S.omen), arrows:ec.hiA||[]};
  S.eventChoice=null;
  S.eventDoneRound=S.round; S.phase="plan"; if(S.mode==="assist") S.planSide="human";
@@ -937,7 +959,7 @@ function resolveLavaPhase(){
  // 炎上地域で被害トラックに置く溶岩も溶岩プールから取る（ルールブック）ため、進化カウントに加える
  S.lavaPlaced=(S.lavaPlaced||0)+blazing;
  const egL=gainEvolutions();
- if(egL.length){ log("自動進化: "+egL.join("、")); lavaText+="\n🧬 進化しました！ "+egL.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"; }
+ if(egL.length){ log("自動進化: "+egL.join("、")); lavaText+="\n進化しました！ "+egL.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"; }
  document.getElementById("lavaOut").textContent=lavaText;
  S.lavaHi={deaths:deathNames, blaze:blazeNames};
  S.lavaDoneRound=S.round;
@@ -1003,7 +1025,7 @@ function resolveBasePhase(){
  S.baseDone={};
  setInputVal("defense", S.defense); setInputVal("survey", S.survey); setInputVal("funds", S.funds);
  const msg=parts.length? ("拠点フェイズ: "+parts.join("、")+" → 防衛トラック +"+(evac+vipEvac)+"、調査トラック +"+surveyGain+(fundsGain>0?"、資金 +"+fundsGain:"")+"。") : "拠点フェイズ: 避難・調査できる拠点がありませんでした。";
- document.getElementById("baseOut").textContent=msg+" 拠点フェイズが終わったら、下の「⏭ 次のラウンドへ」を押してください。";
+ document.getElementById("baseOut").textContent=msg+" 拠点フェイズが終わったら、下の「次のラウンドへ」を押してください。";
  S.baseDoneRound=S.round; S.phase="end";
  log("拠点フェイズ: 避難"+(evac+vipEvac)+"人（うち要人"+vipEvac+"人）、調査+"+surveyGain+(fundsGain>0?"、資金+"+fundsGain:""));
  save(); renderAll(); flushAnnounce();
@@ -1114,7 +1136,7 @@ function applyKaijuCard(p){
  log(CARDS[p.key].name+" を実行"+(extra?"（"+extra+"）":""));
  bm.forEach(m=>log(m));
  const notes=bm.slice();
- if(eg.length){ log("自動進化: "+eg.join("、")); notes.push("🧬 進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"); }
+ if(eg.length){ log("自動進化: "+eg.join("、")); notes.push("進化しました！ "+eg.join("、")+" を獲得（怪獣が置いた溶岩の累計 "+S.lavaPlaced+" 個）。実物ボードでも進化タイルを解放してください。"); }
  if(notes.length) myAlert(notes.join("\n"));
 }
 function renderExecKaiju(el){
@@ -1125,7 +1147,7 @@ function renderExecKaiju(el){
  if(p.done){ div.innerHTML=head+"<div class='inst'>"+(p.doneText||"")+"</div>"; }
  else if(!p.revealed){
   div.innerHTML=head+"<div class='inst'>このカードをオープンしてください。移動先・対象はその時点の盤面で決めます。</div>";
-  const b=document.createElement("button"); b.className="primary small"; b.textContent="🃏 オープンして指示を出す";
+  const b=document.createElement("button"); b.className="primary small"; b.textContent="オープンして指示を出す";
   b.onclick=()=>{ const ev2=evaluate(p.key); const ins=instruction(p.key,ev2); p.text=ins.text; p.applyFn=ins.apply; p.revealed=true; setMapHiForCard(p.key, ev2); renderExec(); };
   div.appendChild(b);
  } else {
@@ -1418,10 +1440,10 @@ function addSurvey(n){
  const after=Math.min(30, before+n); S.survey=after;
  const keyNames={5:1,15:2,25:3};
  for(const t of [5,10,15,20,25]){ if(before<t && after>=t){
-   if(t===10) announceQueue.push("📋 作戦承認：自衛隊への指令で【拠点設営】が承認されました。");
-   else if(t===20) announceQueue.push("📋 作戦承認：自衛隊への指令で【特殊冷凍弾】が承認されました。");
+   if(t===10) announceQueue.push("作戦承認：自衛隊への指令で【拠点設営】が承認されました。");
+   else if(t===20) announceQueue.push("作戦承認：自衛隊への指令で【特殊冷凍弾】が承認されました。");
    else { const k=keyNames[t]; const parts=[]; for(const p of S.players){ const adds=ADDITIONALS[p.role]||{}; for(const cid of Object.keys(adds)){ if(adds[cid].key===k) parts.push(p.role+"「"+CARD_INFO[cid].name+"」"); } }
-     announceQueue.push("🗝️ 作戦行動其の"+["","壱","弐","参"][k]+"が承認されました"+(parts.length? "（"+parts.join("、")+"）":"")+"。次のアクションカードから使えます。"); }
+     announceQueue.push("作戦行動其の"+["","壱","弐","参"][k]+"が承認されました"+(parts.length? "（"+parts.join("、")+"）":"")+"。次のアクションカードから使えます。"); }
  } }
  if(after>=30 && before<30){ if(placeAttackTile()) announceQueue.push("❄️ 人工降雪作戦が承認・実行されました：防衛トラックに攻撃タイルを1つ置きました。"); else announceQueue.push("❄️ 調査トラックが30に到達しました（攻撃タイルのストックが無いため、人工降雪作戦のタイルは置けませんでした）。"); }
  const se=document.getElementById("survey"); if(se) se.value=S.survey;
@@ -2045,7 +2067,7 @@ function renderMapDialog(){
  } else { mapDlg=null; return; }
  wrap.appendChild(dlg);
 }
-function applyHints(){ const t=document.getElementById("introText"); const open=!!(S.expSecs&&S.expSecs.intro); if(t) t.style.display=open?"":"none"; const b=document.getElementById("hintToggle"); if(b) b.textContent=open? "📖 アプリの説明を隠す" : "📖 アプリの説明"; }
+function applyHints(){ const t=document.getElementById("introText"); const open=!!(S.expSecs&&S.expSecs.intro); if(t) t.style.display=open?"":"none"; const b=document.getElementById("hintToggle"); if(b) b.textContent=open? "アプリの説明を隠す" : "アプリの説明"; }
 const FLOW_STEPS=[["setup","初期配置"],["humanSetup","人間側の初期配置"],["event","イベント"],["plan","計画"],["execute","実行"],["lava","溶岩"],["base","拠点"]];
 function renderFlow(){ const rl=document.getElementById("roundLbl"); if(rl) rl.textContent="ラウンド "+(S.round||1); const el=document.getElementById("flowSteps"); if(!el) return; const steps=[["event","イベント"],["plan","計画"],["execute","実行"],["lava","溶岩"],["base","拠点"]]; const cur=(S.phase==="end"? "base" : (S.phase||"")); el.innerHTML=steps.map((s,i)=>"<span class='flowstep"+(s[0]===cur?" on":"")+"'>"+s[1]+"</span>"+(i<steps.length-1?"<span class='flowarrow'>→</span>":"")).join(""); }
 const PHASE_SECTION={"ゲーム準備":["setup","levelSetup","humanSetup","kaijuSetup"],"イベントフェイズ":["event"],"計画フェイズ":["plan"],"実行フェイズ":["execute"],"溶岩フェイズ":["lava"],"拠点フェイズ":["base"],"ラウンドの終了":["end"]};
@@ -2066,15 +2088,15 @@ function applyPhaseVisibility(){
 }
 function renderAll(){ applyHints(); applyPhaseVisibility(); renderFlow(); renderLevelSetup(); renderKaijuSetup(); renderHumanSetup(); renderPlayerSetup(); renderSurveyTrack(); renderFundsView(); renderBonusView();
  const pb=document.getElementById("planBtn"); if(pb){ const done=S.planRound===S.round; const noEvent=S.eventDoneRound!==S.round; pb.disabled=done||noEvent; pb.textContent=done? "アクションカード配置完了（このラウンドは配置済み）" : noEvent? "アクションカード配置完了（先にイベントを処理してください）" : "アクションカード配置完了"; }
- const sb2=document.getElementById("btStartBtn"); if(sb2) sb2.textContent= (S.mode==="assist")? (S.planSide==="kaiju"? "怪獣プレイヤーの計画ターン開始" : "人間側プレイヤーの計画ターン開始") : "▶ 計画フェイズ開始";
+ const sb2=document.getElementById("btStartBtn"); if(sb2) sb2.textContent= (S.mode==="assist")? (S.planSide==="kaiju"? "怪獣プレイヤーの計画ターン開始" : "人間側プレイヤーの計画ターン開始") : "計画フェイズ開始";
  const eb=document.getElementById("eventBtn"); if(eb){ const dn=S.eventDoneRound===S.round || !!S.eventChoice; eb.disabled=dn; eb.textContent=(S.eventDoneRound===S.round)? "イベントを処理する（このラウンドは処理済み）" : "イベントを処理する"; }
- const lb=document.getElementById("lavaBtn"); if(lb){ const dn=S.lavaDoneRound===S.round; lb.disabled=dn; lb.textContent=dn? "🌋 溶岩フェイズを処理する（このラウンドは処理済み）" : "🌋 溶岩フェイズを処理する"; }
+ const lb=document.getElementById("lavaBtn"); if(lb){ const dn=S.lavaDoneRound===S.round; lb.disabled=dn; lb.textContent=dn? "溶岩フェイズを処理する（このラウンドは処理済み）" : "溶岩フェイズを処理する"; }
  const dt=document.getElementById("defenseTrack"); if(dt){ let h=""; for(let i=0;i<30;i++){ const L=i<(S.defense||0), R=i>=30-(S.defenseR||0); const on=L||R; const pon=prevDef? (i<prevDef.l || i>=30-prevDef.r) : on; h+="<i class='"+(L?"on":R?"on r":"")+(on!==pon? " fadein":"")+"'></i>"; } dt.innerHTML=h; const dn=document.getElementById("defenseN"); if(dn){ const tv=totalDefense(); if(prevDef && prevDef.t!==tv){ dn.classList.remove("fadein"); void dn.offsetWidth; dn.classList.add("fadein"); } dn.textContent=tv; } prevDef={l:(S.defense||0), r:(S.defenseR||0), t:totalDefense()}; }
  const dnm=document.getElementById("defenseNums"); if(dnm && !dnm.innerHTML){ let h=""; for(let i=1;i<=10;i++) h+="<span>"+i+"</span>"; dnm.innerHTML=h; }
  const gnm=document.getElementById("damageNums"); if(gnm && !gnm.innerHTML){ let h=""; for(let i=1;i<=10;i++) h+="<span>"+i+"</span>"; gnm.innerHTML=h; }
  const gt=document.getElementById("damageTrack"); if(gt){ let h=""; for(let i=0;i<40;i++){ const L=i<(S.damage||0), R=i>=40-(S.damageR||0); const on=L||R; const pon=prevDmg? (i<prevDmg.l || i>=40-prevDmg.r) : on; h+="<i class='"+(L?"on":R?"on r":"")+(on!==pon? " fadein":"")+"'></i>"; } gt.innerHTML=h; const gn=document.getElementById("damageN"); if(gn){ const tv=totalDamage(); if(prevDmg && prevDmg.t!==tv){ gn.classList.remove("fadein"); void gn.offsetWidth; gn.classList.add("fadein"); } gn.textContent=tv; } prevDmg={l:(S.damage||0), r:(S.damageR||0), t:totalDamage()}; }
  const eo=document.getElementById("evoOut"); if(eo){ const lp=S.lavaPlaced||0; eo.textContent = (S.stage==="完全体")? "怪獣が置いた溶岩の累計 "+lp+" 個／進化 "+(S.evoCount||0)+" 回。完全体に到達済みで、進化は終了しました（能力の取得もここまでです）。" : "怪獣が置いた溶岩の累計 "+lp+" 個／進化 "+(S.evoCount||0)+" 回済み。次の進化まであと "+(6-(lp%6))+" 個。"; }
- const bb=document.getElementById("baseBtn"); if(bb){ const dn=S.baseDoneRound===S.round; bb.disabled=dn; bb.textContent=dn? "🏠 拠点フェイズを処理する（このラウンドは処理済み）" : "🏠 拠点フェイズを処理する"; }
+ const bb=document.getElementById("baseBtn"); if(bb){ const dn=S.baseDoneRound===S.round; bb.disabled=dn; bb.textContent=dn? "拠点フェイズを処理する（このラウンドは処理済み）" : "拠点フェイズを処理する"; }
  const ds0=document.getElementById("disasterSel"); if(ds0) ds0.value=String(S.disaster||0);
  const lm0=document.getElementById("lavaMinusSel"); if(lm0) lm0.value=String(S.lavaMinus||0);
  setInputVal("round", S.round); setInputVal("defense", S.defense);
@@ -2086,14 +2108,14 @@ function renderAll(){ applyHints(); applyPhaseVisibility(); renderFlow(); render
  for(const k in CARDS){ const b=document.createElement("button"); b.className="small"+(S.evolved[k]?" on":""); b.textContent=CARDS[k].name+" 進化"+(S.evolved[k]?" ✓":""); b.onclick=()=>{ const unl=S.evolved[k]; const pre="置ける条件：進化タイルは、最初は《歩く》か《火炎弾》にのみ置けます。それ以降は、進化タイルのあるマスと線でつながったマスに置けます。このマスとつながっているのは："+EVO_ADJ[k].map(p=>CARDS[p].name).join("・"); myAlert("『"+CARDS[k].evo+"』\n"+(EVO_INFO[k]||"")+"\n\n"+pre+"\n状態："+(unl? "解放済み — この追加効果が有効になっています" : "未解放 — 進化すると自動で解放されます")); }; et.appendChild(b); }
  const bo=document.getElementById("bonusOut"); if(bo){ const done=(S.bonusTiles||[]).filter(t=>t.done); let txt = done.length? "🏆 破壊ボーナス達成済み："+done.map(t=>"「"+t.name+"」（溶岩"+t.need+"個）").join("・")+"。タイルは被害トラックに置いてください（各+8）。" : ""; bo.textContent = txt; }
  const wo=document.getElementById("winOut"); if(wo){ let over=false, winner=null, reason=""; if(totalDamage()>=40){ over=true; winner="kaiju"; reason="被害トラック（40）が埋まりました"; } else if(totalDefense()>=30){ over=true; winner="human"; reason="防衛トラック（30）が埋まりました"; } else if(S.gameEnded){ over=true; const de=30-totalDefense(), da=40-totalDamage(); winner= de<da? "human" : da<de? "kaiju" : "draw"; reason="6ラウンド終了（空きマス：防衛"+de+"／被害"+da+"）"; }
- if(over){ wo.className="winbanner show "+winner; wo.textContent= winner==="draw"? "🏁 ゲーム終了："+reason+"。空きマスが同数のため引き分けです。" : "🏁 ゲーム終了："+reason+"。"+(winner==="human"? "人間側の勝利です！" : "怪獣側の勝利です！"); if(!S.winAnnounced){ S.winAnnounced=true; save(); myAlert(wo.textContent); } }
- else if(+S.round===6){ wo.className="hint"; wo.textContent="最終ラウンド：空きマスは防衛"+(30-totalDefense())+"／被害"+(40-totalDamage())+"。拠点フェイズまで終わったら「⏭ 次のラウンドへ」を押すとゲーム終了です。"; }
+ if(over){ wo.className="winbanner show "+winner; wo.textContent= winner==="draw"? "ゲーム終了："+reason+"。空きマスが同数のため引き分けです。" : "ゲーム終了："+reason+"。"+(winner==="human"? "人間側の勝利です！" : "怪獣側の勝利です！"); if(!S.winAnnounced){ S.winAnnounced=true; save(); myAlert(wo.textContent); } }
+ else if(+S.round===6){ wo.className="hint"; wo.textContent="最終ラウンド：空きマスは防衛"+(30-totalDefense())+"／被害"+(40-totalDamage())+"。拠点フェイズまで終わったら「次のラウンドへ」を押すとゲーム終了です。"; }
  else { wo.className="hint"; wo.textContent=""; } }
  const dl=document.getElementById("districts"); dl.innerHTML="";
  S.districts.forEach((d,di)=>{
    const div=document.createElement("div"); div.className="dist"; div.id="dist-"+d.name;
    let h="<div class='row' style='justify-content:space-between'><span class='nm'>"+tileNumHTML(d)+d.name+(d.tag?" <small style='color:#b8a99a;font-size:12px;font-weight:400'>"+d.tag+"</small>":"")+"</span><button class='small' data-del='"+di+"'>削除</button></div>";
-   if(d.tile) h+="<div class='hint' style='margin-top:4px'>🎴 "+(d.tile.kind==="survey"? (d.tileGone? "調査タイル "+d.tile.v+" は獲得済みです" : "調査タイル "+d.tile.v+"（拠点フェイズで獲得すると調査+"+d.tile.v+"）") : "予兆タイル "+d.tile.k+"（イベント実行後に「3」の調査タイルに入れ替わります）")+"</div>";
+   if(d.tile) h+="<div class='hint' style='margin-top:4px'>"+(d.tile.kind==="survey"? (d.tileGone? "調査タイル "+d.tile.v+" は獲得済みです" : "調査タイル "+d.tile.v+"（拠点フェイズで獲得すると調査+"+d.tile.v+"）") : "予兆タイル "+d.tile.k+"（イベント実行後に「3」の調査タイルに入れ替わります）")+"</div>";
    h+="<div class='row' style='margin-top:8px'><span>市民</span><span class='stepper'><button data-a='cit-' data-i='"+di+"'>−</button><b>"+d.cit+"</b><button data-a='cit+' data-i='"+di+"'>＋</button></span>";
    h+="<span>要人</span><span class='stepper'><button data-a='vip-' data-i='"+di+"'>−</button><b>"+(d.vip||0)+"</b><button data-a='vip+' data-i='"+di+"'>＋</button></span>";
    h+="<span>溶岩</span><span class='stepper'><button data-a='lava-' data-i='"+di+"'>−</button><b>"+d.lava+"</b><button data-a='lava+' data-i='"+di+"'>＋</button></span></div>";
