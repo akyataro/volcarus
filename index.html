@@ -155,7 +155,7 @@ section.exp-open .exp{display:block}
 #btSettings button{font-family:inherit;font-size:5.2cqh;padding:1.2cqh 3.6cqw;border-radius:12px;border:1px solid #555;background:#111;color:#eee}
 #btSettings button.primary{background:#c9b23c;color:#000;border-color:#c9b23c;font-weight:700}
 #btErr{color:#ff5a5a;font-size:3.8cqh;min-height:4cqh}
-@keyframes softIn{from{opacity:0}to{opacity:1}}.fadein{animation:softIn .9s ease}@keyframes stampMove{from{left:var(--fx);top:var(--fy);opacity:.2}to{opacity:1}}@keyframes secIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.secfade{animation:secIn .55s ease}#modalWrap>div{animation:secIn .3s ease}@media (prefers-reduced-motion:reduce){.fadein,.secfade,#modalWrap>div{animation:none}}</style></head><body><main>
+@keyframes softIn{from{opacity:0}to{opacity:1}}.fadein{animation:softIn .9s ease}@keyframes stampIn{from{opacity:0;transform:translate(-50%,-50%) rotate(-10deg) scale(1.3)}to{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}@keyframes stampOut{from{opacity:1}to{opacity:0}}@keyframes secIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.secfade{animation:secIn .55s ease}#modalWrap>div{animation:secIn .3s ease}@media (prefers-reduced-motion:reduce){.fadein,.secfade,#modalWrap>div{animation:none}}</style></head><body><main>
 <div id="logoBox" style="position:fixed;top:40px;left:50%;transform:translateX(-50%);width:100%;max-width:640px;z-index:-1;pointer-events:none"><img id="logoImg" alt="ボルカルス" style="width:100%;display:block"></div><div style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;z-index:60;pointer-events:none"></div><div style="position:fixed;bottom:0;right:0;z-index:-1;pointer-events:none"><img id="kaijuImg" alt="" style="height:44.2vh;display:block;filter:drop-shadow(0 0 14px rgba(0,0,0,.55))"></div><button id="gearBtn" style="position:fixed;top:2px;right:2px;z-index:75;background:transparent;border:none;font-size:23px;padding:8px 10px;line-height:1;cursor:pointer;color:#e8f1f0">⚙</button>
 <div id="gearMenu" style="display:none;position:fixed;top:50px;right:4px;z-index:70;background:rgba(6,20,27,.96);border:1px solid rgba(190,225,232,.45);border-radius:12px;padding:12px;width:236px;box-shadow:0 8px 28px rgba(0,0,0,.55)">
 <div class="row" style="gap:8px"><button id="gmReset" class="small" style="flex:1">リセット</button><button id="gmManual" class="small" style="flex:1">マニュアル</button></div>
@@ -634,7 +634,9 @@ let mapPops=[];
 function popFx(name, text){ if(name && text){ text=text.replace(/×1$/, ""); mapPops.push({name:name, text:text, at:Date.now()}); } }
 // ===== 音楽（フェイズ連動） =====
 let musicEl=null, musicEl2=null, musicCur=null, menuOpen=true;
-let prevSurvey=null, prevDef=null, prevDmg=null, prevFunds=null, prevBonus=null;
+let prevSurvey=null, prevDef=null, prevDmg=null, prevFunds=null, stampAnim=null;
+let fadeSeen={};
+function fadeDelay(key,val){ const now=Date.now(); const e=fadeSeen[key]; if(!e){ fadeSeen[key]={val:val,at:0}; return null; } if(e.val!==val){ e.val=val; e.at=now; } const el=now-e.at; return el<900? el : null; }
 let planTimerStarted=false;
 // ===== 横画面（タブレット）レイアウト切替 =====
 const landMq = window.matchMedia("(orientation: landscape) and (min-width: 1024px) and (min-height: 560px)");
@@ -1501,8 +1503,8 @@ function renderSurveyTrack(){
    else if(i===10||i===20) mark="<span style='color:#ef9a9a;font-weight:700'>承認</span>"+(sv>=i?"✅":"");
    else if(i===30) mark="❄️"+(sv>=30?"✅":"");
    if(i<=sv) bg= i===30? "rgba(79,195,247,.55)" : "rgba(46,125,107,.55)";
-   const fch=(prevSurvey!==null && (i<=sv)!==(i<=prevSurvey))? " class='fadein'" : "";
-   h+="<div"+fch+" style='flex:1;text-align:center;font-size:10px;padding:3px 0;border:1px solid rgba(140,190,200,.35);border-radius:4px;background:"+bg+"'>"+i+(mark? "<br>"+mark : "")+"</div>"; }
+   const fd=fadeDelay("sv"+i, i<=sv?1:0);
+   h+="<div"+(fd!==null? " class='fadein'" : "")+" style='flex:1;text-align:center;font-size:10px;padding:3px 0;border:1px solid rgba(140,190,200,.35);border-radius:4px;background:"+bg+(fd!==null? ";animation-delay:-"+fd+"ms" : "")+"'>"+i+(mark? "<br>"+mark : "")+"</div>"; }
   h+="</div>"; }
  el.innerHTML=h;
  const n=document.getElementById("surveyN"); if(n){ n.textContent=sv; if(prevSurvey!==null && prevSurvey!==sv){ n.classList.remove("fadein"); void n.offsetWidth; n.classList.add("fadein"); } }
@@ -1515,8 +1517,8 @@ function renderBonusView(){
    const done=(S.bonusTiles||[]).some(t=>t.name===name && t.done);
    const here=kaijuDisplayLoc()===name;
    const ok=cur>=need;
-   const bk=name+":"+cur+":"+(done?1:0); const bch=(prevBonus && prevBonus[name]!==undefined && prevBonus[name]!==bk)? " class='fadein'" : ""; if(!prevBonus) prevBonus={}; prevBonus[name]=bk;
-   h+="<span"+bch+" style='display:inline-block;padding:5px 9px;border-radius:999px;border:1px solid "+(done? "#d8c690" : ok? "#ef5350" : "#5a4a3a")+";font-size:13px;"+(done? "background:#4a4232;" : "")+"'>"+name+" <b>"+cur+"/"+need+"</b>"+(here? " 🦖" : "")+(done? " 🏆達成" : "")+"</span>";
+   const bk=name+":"+cur+":"+(done?1:0); const bfd=fadeDelay("bonus"+name,bk);
+   h+="<span"+(bfd!==null? " class='fadein'" : "")+" style='display:inline-block;padding:5px 9px;border-radius:999px;border:1px solid "+(done? "#d8c690" : ok? "#ef5350" : "#5a4a3a")+";font-size:13px;"+(done? "background:#4a4232;" : "")+(bfd!==null? "animation-delay:-"+bfd+"ms;" : "")+"'>"+name+" <b>"+cur+"/"+need+"</b>"+(here? " 🦖" : "")+(done? " 🏆達成" : "")+"</span>";
  }
  h+="</div>";
  el.innerHTML=h;
@@ -1524,9 +1526,17 @@ function renderBonusView(){
 function renderFundsView(){
  const el=document.getElementById("fundsView"); if(!el) return;
  const cats=[]; for(let i=0;i<(S.funds||0);i++) cats.push("p"); for(let i=0;i<(S.fundsUsed||0);i++) cats.push("u"); for(let i=0;i<(S.fundsStock||0);i++) cats.push("s");
- const coinAt=(idx,cls)=>"<span"+((prevFunds && prevFunds.cats[idx]!==undefined && prevFunds.cats[idx]!==cats[idx])? " class='fadein'" : "")+" style='display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#c9973f;color:#1c1712;font-size:11px;font-weight:700;margin:1px;"+cls+"'>¥</span>";
+ const coinAt=(idx,cls)=>{ const fd=fadeDelay("coin"+idx,cats[idx]); return "<span"+(fd!==null? " class='fadein'" : "")+" style='display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#c9973f;color:#1c1712;font-size:11px;font-weight:700;margin:1px;"+cls+(fd!==null? "animation-delay:-"+fd+"ms;" : "")+"'>¥</span>"; };
  const bpos=[[82.7,31.1],[50,87.8],[17.3,31.1]][S.budget||0];
- const pbpos=(prevFunds && prevFunds.budget!==(S.budget||0))? [[82.7,31.1],[50,87.8],[17.3,31.1]][prevFunds.budget] : null;
+ if(prevFunds && prevFunds.budget!==(S.budget||0)) stampAnim={from:prevFunds.budget, to:(S.budget||0), at:Date.now()};
+ const stampEl=(pos,anim,delay)=>"<img src='"+STAMP_IMG+"' style='position:absolute;width:33%;left:"+pos[0]+"%;top:"+pos[1]+"%;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"+(anim? ";animation:"+anim+" .9s ease both;animation-delay:-"+delay+"ms" : "")+"'>";
+ let stampHtml;
+ const sElapsed=stampAnim? Date.now()-stampAnim.at : 9999;
+ if(stampAnim && sElapsed<900 && stampAnim.to===(S.budget||0)){
+   const fp=[[82.7,31.1],[50,87.8],[17.3,31.1]][stampAnim.from];
+   stampHtml=stampEl(fp,"stampOut",sElapsed)+stampEl(bpos,"stampIn",sElapsed);
+ } else stampHtml=stampEl(bpos,null,0);
+ const bfd2=fadeDelay("budgetN",(S.budget||0));
  let h="<div style='display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap'>";
  h+="<div style='flex:1 1 200px;min-width:190px'><div style='font-size:13px'>資金状況</div>";
  h+="<div style='margin-top:4px'>";
@@ -1535,7 +1545,7 @@ function renderFundsView(){
  for(let i=0;i<(S.fundsUsed||0);i++) h+=coinAt(ci++,"filter:grayscale(1);opacity:.4;");
  for(let i=0;i<(S.fundsStock||0);i++) h+=coinAt(ci++,"background:transparent;border:1px dashed #8a7a5f;color:#8a7a5f;");
  h+="</div><div class='hint'>金色＝使える資金、灰色＝使用済み、点線＝資金ストック（要人を救出すると1つプールに入ります）</div></div>";
- h+="<div><div style='font-size:13px'>予算申請トラック <b"+(pbpos? " class='fadein'" : "")+">"+(S.budget||0)+"</b></div><div style='position:relative;width:95px;height:95px;margin-top:4px'><img src='"+BUDGET_IMG+"' style='width:100%;display:block'><img src='"+STAMP_IMG+"' style='position:absolute;width:33%;left:"+bpos[0]+"%;top:"+bpos[1]+"%;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"+(pbpos? ";--fx:"+pbpos[0]+"%;--fy:"+pbpos[1]+"%;animation:stampMove .8s ease" : "")+"'></div></div>";
+ h+="<div><div style='font-size:13px'>予算申請トラック <b"+(bfd2!==null? " class='fadein' style='animation-delay:-"+bfd2+"ms'" : "")+">"+(S.budget||0)+"</b></div><div style='position:relative;width:95px;height:95px;margin-top:4px'><img src='"+BUDGET_IMG+"' style='width:100%;display:block'>"+stampHtml+"</div></div>";
  prevFunds={cats:cats, budget:(S.budget||0)};
  h+="</div>";
  el.innerHTML=h;
@@ -2091,10 +2101,10 @@ function renderAll(){ applyHints(); applyPhaseVisibility(); renderFlow(); render
  const sb2=document.getElementById("btStartBtn"); if(sb2) sb2.textContent= (S.mode==="assist")? (S.planSide==="kaiju"? "怪獣プレイヤーの計画ターン開始" : "人間側プレイヤーの計画ターン開始") : "計画フェイズ開始";
  const eb=document.getElementById("eventBtn"); if(eb){ const dn=S.eventDoneRound===S.round || !!S.eventChoice; eb.disabled=dn; eb.textContent=(S.eventDoneRound===S.round)? "イベントを処理する（このラウンドは処理済み）" : "イベントを処理する"; }
  const lb=document.getElementById("lavaBtn"); if(lb){ const dn=S.lavaDoneRound===S.round; lb.disabled=dn; lb.textContent=dn? "溶岩フェイズを処理する（このラウンドは処理済み）" : "溶岩フェイズを処理する"; }
- const dt=document.getElementById("defenseTrack"); if(dt){ let h=""; for(let i=0;i<30;i++){ const L=i<(S.defense||0), R=i>=30-(S.defenseR||0); const on=L||R; const pon=prevDef? (i<prevDef.l || i>=30-prevDef.r) : on; h+="<i class='"+(L?"on":R?"on r":"")+(on!==pon? " fadein":"")+"'></i>"; } dt.innerHTML=h; const dn=document.getElementById("defenseN"); if(dn){ const tv=totalDefense(); if(prevDef && prevDef.t!==tv){ dn.classList.remove("fadein"); void dn.offsetWidth; dn.classList.add("fadein"); } dn.textContent=tv; } prevDef={l:(S.defense||0), r:(S.defenseR||0), t:totalDefense()}; }
+ const dt=document.getElementById("defenseTrack"); if(dt){ let h=""; for(let i=0;i<30;i++){ const L=i<(S.defense||0), R=i>=30-(S.defenseR||0); const fd=fadeDelay("df"+i, L?"l":R?"r":""); h+="<i class='"+(L?"on":R?"on r":"")+(fd!==null? " fadein":"")+"'"+(fd!==null? " style='animation-delay:-"+fd+"ms'" : "")+"></i>"; } dt.innerHTML=h; const dn=document.getElementById("defenseN"); if(dn){ const tv=totalDefense(); if(prevDef && prevDef.t!==tv){ dn.classList.remove("fadein"); void dn.offsetWidth; dn.classList.add("fadein"); } dn.textContent=tv; } prevDef={l:(S.defense||0), r:(S.defenseR||0), t:totalDefense()}; }
  const dnm=document.getElementById("defenseNums"); if(dnm && !dnm.innerHTML){ let h=""; for(let i=1;i<=10;i++) h+="<span>"+i+"</span>"; dnm.innerHTML=h; }
  const gnm=document.getElementById("damageNums"); if(gnm && !gnm.innerHTML){ let h=""; for(let i=1;i<=10;i++) h+="<span>"+i+"</span>"; gnm.innerHTML=h; }
- const gt=document.getElementById("damageTrack"); if(gt){ let h=""; for(let i=0;i<40;i++){ const L=i<(S.damage||0), R=i>=40-(S.damageR||0); const on=L||R; const pon=prevDmg? (i<prevDmg.l || i>=40-prevDmg.r) : on; h+="<i class='"+(L?"on":R?"on r":"")+(on!==pon? " fadein":"")+"'></i>"; } gt.innerHTML=h; const gn=document.getElementById("damageN"); if(gn){ const tv=totalDamage(); if(prevDmg && prevDmg.t!==tv){ gn.classList.remove("fadein"); void gn.offsetWidth; gn.classList.add("fadein"); } gn.textContent=tv; } prevDmg={l:(S.damage||0), r:(S.damageR||0), t:totalDamage()}; }
+ const gt=document.getElementById("damageTrack"); if(gt){ let h=""; for(let i=0;i<40;i++){ const L=i<(S.damage||0), R=i>=40-(S.damageR||0); const fd=fadeDelay("dm"+i, L?"l":R?"r":""); h+="<i class='"+(L?"on":R?"on r":"")+(fd!==null? " fadein":"")+"'"+(fd!==null? " style='animation-delay:-"+fd+"ms'" : "")+"></i>"; } gt.innerHTML=h; const gn=document.getElementById("damageN"); if(gn){ const tv=totalDamage(); if(prevDmg && prevDmg.t!==tv){ gn.classList.remove("fadein"); void gn.offsetWidth; gn.classList.add("fadein"); } gn.textContent=tv; } prevDmg={l:(S.damage||0), r:(S.damageR||0), t:totalDamage()}; }
  const eo=document.getElementById("evoOut"); if(eo){ const lp=S.lavaPlaced||0; eo.textContent = (S.stage==="完全体")? "怪獣が置いた溶岩の累計 "+lp+" 個／進化 "+(S.evoCount||0)+" 回。完全体に到達済みで、進化は終了しました（能力の取得もここまでです）。" : "怪獣が置いた溶岩の累計 "+lp+" 個／進化 "+(S.evoCount||0)+" 回済み。次の進化まであと "+(6-(lp%6))+" 個。"; }
  const bb=document.getElementById("baseBtn"); if(bb){ const dn=S.baseDoneRound===S.round; bb.disabled=dn; bb.textContent=dn? "拠点フェイズを処理する（このラウンドは処理済み）" : "拠点フェイズを処理する"; }
  const ds0=document.getElementById("disasterSel"); if(ds0) ds0.value=String(S.disaster||0);
